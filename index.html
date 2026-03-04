@@ -1,59 +1,177 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="cs">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Šifrovací Hra</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            text-align: center;
-            padding: 20px;
-        }
-        #output {
-            font-weight: bold;
-            font-size: 18px;
-            margin-top: 20px;
-        }
-    </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vztahová poradna | Jak uzavřít vztah po rozchodu klidně</title>
+  <meta name="description" content="Vztahová poradna pro chvíle po rozchodu: krátké návody, jasné kroky a možnost anonymně napsat jednu větu přes formulář." />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <link rel="canonical" href="https://tvujvzkaz.cz/vztahova-poradna/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="cs_CZ" />
+  <meta property="og:title" content="Vztahová poradna | Jak uzavřít vztah po rozchodu klidně" />
+  <meta property="og:description" content="Jemná a praktická podpora po rozchodu. Až budeš připravená/ý, napiš jednu anonymní větu přes formulář." />
+  <meta property="og:url" content="https://tvujvzkaz.cz/vztahova-poradna/" />
+  <meta property="og:site_name" content="Tvůj vzkaz" />
+
+  <style>
+    :root{
+      --bg:#0b0b0c;
+      --text:#f3f3f3;
+      --line:rgba(255,255,255,.12);
+      --ok:#37ff78;
+      --okSoft:rgba(55,255,120,.14);
+      --accent:#ff4655;
+      --radius:22px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      padding:20px;
+      font-family:var(--sans);
+      background:linear-gradient(180deg,#070708,#0b0b0c);
+      color:var(--text);
+    }
+
+    .tvz-poradna-v3{
+      max-width:1180px;
+      margin:0 auto;
+      padding:clamp(12px,2.6vw,26px);
+      border-radius:calc(var(--radius) + 8px);
+      border:1px solid rgba(255,255,255,.1);
+      background:
+        radial-gradient(1100px 620px at 18% -10%, rgba(255,255,255,.08), transparent 62%),
+        radial-gradient(900px 520px at 78% 0%, rgba(255,70,85,.12), transparent 60%),
+        radial-gradient(820px 620px at 40% 110%, rgba(55,255,120,.09), transparent 62%),
+        linear-gradient(180deg, #070708, #0b0b0c);
+      box-shadow:0 44px 140px rgba(0,0,0,.6);
+    }
+
+    .tvz-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+    .tvz-kicker{display:flex;align-items:center;gap:10px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.14em;font-size:12px;color:rgba(255,255,255,.84)}
+    .tvz-kicker .dot{width:9px;height:9px;border-radius:999px;background:var(--ok);box-shadow:0 0 0 6px var(--okSoft)}
+    .tvz-softBadge{font-family:var(--mono);text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.22);padding:10px 12px;border-radius:16px;white-space:nowrap}
+
+    .tvz-hero{
+      border-radius:var(--radius);
+      border:1px solid rgba(255,255,255,.14);
+      background:
+        radial-gradient(980px 520px at 15% 0%, rgba(255,255,255,.08), transparent 58%),
+        radial-gradient(980px 520px at 75% 5%, rgba(255,70,85,.11), transparent 56%),
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      padding:clamp(14px,2.6vw,24px);
+    }
+
+    .tvz-h1{margin:0 0 10px;font-weight:950;letter-spacing:-.02em;line-height:1.06;text-transform:uppercase;font-size:clamp(26px,5.4vw,54px)}
+    .tvz-h1 span{display:block;color:rgba(255,255,255,.78)}
+    .tvz-lead{margin:0 0 10px;max-width:72ch;line-height:1.65;color:rgba(255,255,255,.84);font-size:clamp(15px,1.3vw,18px)}
+    .tvz-proof{margin:0 0 14px;color:rgba(255,255,255,.72);font-size:14px;line-height:1.55}
+
+    .tvz-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+    .tvz-btn,.tvz-btn2,.tvz-btn3{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 16px;border-radius:18px;text-decoration:none;text-transform:uppercase;letter-spacing:.1em;font-family:var(--mono);font-weight:900;transition:all .18s ease}
+    .tvz-btn{border:1px solid rgba(255,70,85,.4);background:linear-gradient(180deg, rgba(255,70,85,.26), rgba(255,70,85,.12));color:#fff}
+    .tvz-btn:hover{transform:translateY(-1px);filter:brightness(1.05)}
+    .tvz-btn2{border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.22);color:rgba(255,255,255,.92)}
+    .tvz-btn3{border:1px solid rgba(55,255,120,.26);background:linear-gradient(180deg, rgba(55,255,120,.14), rgba(0,0,0,.22));color:rgba(255,255,255,.92)}
+
+    .tvz-section{margin-top:12px;border-radius:var(--radius);border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.16);padding:clamp(12px,2.4vw,16px)}
+    .tvz-h2row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+    .tvz-h2{margin:0;font-family:var(--mono);text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:rgba(255,255,255,.84)}
+    .tvz-h2hint{font-family:var(--mono);text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.22);padding:8px 10px;border-radius:14px}
+
+    .tvz-topics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .tvz-topic{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px;border-radius:18px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(0,0,0,.18));text-decoration:none;color:inherit;min-height:92px;transition:all .18s ease}
+    .tvz-topic:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.26)}
+    .tvz-topic h3{margin:0 0 6px;font-size:16px;line-height:1.2}
+    .tvz-topic p{margin:0;color:rgba(255,255,255,.74);font-size:13.5px;line-height:1.45}
+    .tvz-tag{font-family:var(--mono);text-transform:uppercase;letter-spacing:.12em;font-size:11px;color:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.24);padding:8px 10px;border-radius:14px;white-space:nowrap}
+
+    .tvz-seo-text{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);color:rgba(255,255,255,.82);line-height:1.6}
+    .tvz-seo-text h2{margin:0 0 8px;font-size:20px}
+
+    @media (max-width:860px){.tvz-topics{grid-template-columns:1fr}}
+    @media (max-width:520px){
+      .tvz-softBadge{display:none}
+      .tvz-btn,.tvz-btn2,.tvz-btn3{width:100%;border-radius:16px}
+      .tvz-btn3 .label-lg{display:none}
+    }
+    @media (min-width:521px){.tvz-btn3 .label-sm{display:none}}
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebPage",
+    "name":"Vztahová poradna",
+    "url":"https://tvujvzkaz.cz/vztahova-poradna/",
+    "description":"Vztahová poradna pro chvíle po rozchodu: praktické návody a anonymní formulář pro uzavření jednou větou.",
+    "inLanguage":"cs-CZ"
+  }
+  </script>
 </head>
 <body>
+  <main>
+    <section class="tvz-poradna-v3" id="tvz-poradna" aria-labelledby="tvz-main-heading">
+      <div class="tvz-top">
+        <div class="tvz-kicker"><span class="dot"></span><span>Vztahy • rozchody • uzavření</span></div>
+        <div class="tvz-softBadge">Jemně. Prakticky. Bez nátlaku.</div>
+      </div>
 
-<h1>Šifrovací Hra</h1>
+      <div class="tvz-hero">
+        <h1 class="tvz-h1" id="tvz-main-heading">Vztahová poradna.<span>Když chceš udělat klidnou tečku a jít dál.</span></h1>
 
-<p>Zadejte správný kód, abyste získali tajnou zprávu:</p>
+        <p class="tvz-lead">
+          Krátké články a jednoduché návody pro chvíle, kdy se to po rozchodu v hlavě motá.
+          Až budeš připravená/ý, můžeš anonymně napsat jednu větu přes formulář a uzavřít vztah bez dalšího chaosu.
+        </p>
 
-<input type="text" id="inputCode" placeholder="Zadejte kód">
-<button onclick="decode()">Odemknout</button>
+        <p class="tvz-proof">Bez registrace. Bez dlouhého vypisování. Stačí jedna věta.</p>
 
-<div id="output"></div>
+        <div class="tvz-actions">
+          <a class="tvz-btn" href="https://tvujvzkaz.cz/formular/" aria-label="Otevřít formulář a napsat jednu anonymní větu">napsat jednu větu</a>
+          <a class="tvz-btn2" href="#tvz-topics" aria-label="Přejít na nejčastější témata">nejčastější témata</a>
+          <a class="tvz-btn3" href="https://tvujvzkaz.cz/e-knihy/" aria-label="Získat zdarma audio a e-knihy">
+            <span class="label-lg">zdarma: audio &amp; e-knihy</span>
+            <span class="label-sm">zdarma: audio</span>
+          </a>
+        </div>
+      </div>
 
-<script>
-    function decode() {
-        // Získání hodnoty z inputu
-        var code = document.getElementById("inputCode").value;
+      <section class="tvz-section" id="tvz-topics" aria-label="Nejčastější témata po rozchodu">
+        <div class="tvz-h2row">
+          <h2 class="tvz-h2">Nejčastější témata (klikni)</h2>
+          <div class="tvz-h2hint">12 témat</div>
+        </div>
 
-        // Zde můžete implementovat jednoduchou šifru, například posunutí písmen o určitý počet pozic
-        // V tomto příkladu posouváme každé písmeno o 3 pozice v abecedě
-        var decodedMessage = "";
-        for (var i = 0; i < code.length; i++) {
-            var charCode = code.charCodeAt(i);
-            if (charCode >= 65 && charCode <= 90) {
-                // Velká písmena
-                decodedMessage += String.fromCharCode(((charCode - 65 + 3) % 26) + 65);
-            } else if (charCode >= 97 && charCode <= 122) {
-                // Malá písmena
-                decodedMessage += String.fromCharCode(((charCode - 97 + 3) % 26) + 97);
-            } else {
-                // Ostatní znaky zůstávají nezměněné
-                decodedMessage += code[i];
-            }
-        }
+        <div class="tvz-topics">
+          <a class="tvz-topic" href="/posledni-veta-po-rozchodu/"><div><h3>Poslední věta po rozchodu</h3><p>Jak napsat větu, která zavře kapitolu a nenechá tě viset.</p></div><span class="tvz-tag">ROZCHOD</span></a>
+          <a class="tvz-topic" href="/dopis-ktery-nikdy-neodeslu/"><div><h3>Dopis, který nikdy neodešlu</h3><p>Proč to uleví – a jak to uzavřít bez dalšího chaosu.</p></div><span class="tvz-tag">ÚLEVA</span></a>
+          <a class="tvz-topic" href="/kdyz-te-drzi-jako-moznost/"><div><h3>Když tě drží jako možnost</h3><p>Signály „šuplíku“ a jak si nastavit hranice.</p></div><span class="tvz-tag">HRANICE</span></a>
+          <a class="tvz-topic" href="/chci-napsat-ex-ale-nechci-se-vratit/"><div><h3>Chci napsat ex, ale nechci se vrátit</h3><p>Co dělat s nutkáním „jen se ozvat“ – jednoduše.</p></div><span class="tvz-tag">NUTKÁNÍ</span></a>
+          <a class="tvz-topic" href="/toxicky-vztah-jak-odejit/"><div><h3>Toxický vztah: jak odejít</h3><p>Jak ukončit smyčku, když tě to pořád vtahuje zpět.</p></div><span class="tvz-tag">TOXICKÉ</span></a>
+          <a class="tvz-topic" href="/uzavreni-vztahu-ritual/"><div><h3>Rituál uzavření vztahu</h3><p>Proč „tečka“ funguje a kdy je čas ji udělat.</p></div><span class="tvz-tag">TEČKA</span></a>
+          <a class="tvz-topic" href="/kdyz-to-boli-a-stejne-se-vracis/"><div><h3>Když to bolí a stejně se vracíš</h3><p>Proč mozek drží smyčku a jak ji jemně přerušit.</p></div><span class="tvz-tag">SMYČKA</span></a>
+          <a class="tvz-topic" href="/jak-prestat-cekani-na-zpravu/"><div><h3>Jak přestat čekat na zprávu</h3><p>Krátké kroky, když kontroluješ telefon každých 5 minut.</p></div><span class="tvz-tag">KLID</span></a>
+          <a class="tvz-topic" href="/kdyz-se-omlouva-ale-nemeni-se/"><div><h3>Když se omlouvá, ale nemění se</h3><p>Jak poznat rozdíl mezi slovy a skutečnou změnou.</p></div><span class="tvz-tag">REALITA</span></a>
+          <a class="tvz-topic" href="/kdyz-chces-odpoved-proc/"><div><h3>Když chceš odpověď „proč“</h3><p>Co dělat, když tě ničí neuzavřené otázky.</p></div><span class="tvz-tag">OTÁZKY</span></a>
+          <a class="tvz-topic" href="/kdyz-se-citis-jako-nic/"><div><h3>Když se cítíš jako „nic“</h3><p>Jak se vrátit k sobě po vztahu, který tě vymazal.</p></div><span class="tvz-tag">SEBEHODN.</span></a>
+          <a class="tvz-topic" href="/jak-napsat-vetu-ktera-neboli/"><div><h3>Jak napsat větu, která nebolí víc</h3><p>Jednoduchá pravidla, aby tě to nerozsekalo znovu.</p></div><span class="tvz-tag">VĚTA</span></a>
+        </div>
 
-        // Výstup vložíme do elementu s id "output"
-        document.getElementById("output").innerHTML = "Tajná zpráva: " + decodedMessage;
-    }
-</script>
-
+        <div class="tvz-seo-text">
+          <h2>Jak uzavřít vztah po rozchodu bez nekonečného vysvětlování?</h2>
+          <p>
+            Pokud hledáš způsob, jak uzavřít vztah klidně a důstojně, pomáhá krátká a jasná věta.
+            Přes anonymní formulář můžeš napsat to podstatné bez tlaku a bez dalších hádek.
+            Tahle vztahová poradna proto kombinuje praktické články po rozchodu, práci s hranicemi a jednoduchý krok k uzavření.
+          </p>
+        </div>
+      </section>
+    </section>
+  </main>
 </body>
 </html>
